@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaShop – Find Your Style, Love Your Look</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50: '#f5f3ff',
+            100: '#ede9fe',
+            200: '#ddd6fe',
+            300: '#c4b5fd',
+            400: '#a78bfa',
+            500: '#8b5cf6',
+            600: '#7C3AED',
+            700: '#6d28d9',
+            800: '#5b21b6',
+            900: '#4c1d95'
+          },
+          pink: {
+            accent: '#ec4899'
+          }
+        },
+        fontFamily: {
+          sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif']
+        },
+        boxShadow: {
+          soft: '0 4px 20px -2px rgba(124,58,237,0.15)',
+          card: '0 2px 12px -2px rgba(0,0,0,0.08)'
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Small custom bits Tailwind can't do alone ---------- */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #ddd6fe; border-radius: 8px; }
+  .dark ::-webkit-scrollbar-thumb { background: #4c1d95; }
+  html { scroll-behavior: smooth; }
+
+  /* Heart pop animation on wishlist toggle */
+  @keyframes heartPop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+  }
+  .heart-pop { animation: heartPop 0.35s ease; }
+
+  /* Fade-in for toast notifications */
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .toast-in { animation: toastIn 0.25s ease forwards; }
+
+  /* Line clamp helper */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Custom checkbox-style toggle for dark mode */
+  .toggle-dot { transition: transform .25s ease; }
+  input:checked ~ .toggle-dot { transform: translateX(20px); }
+</style>
+</head>
+
+<body class="bg-[#F7F5FC] dark:bg-[#0f0a1f] font-sans text-gray-800 dark:text-gray-100 transition-colors duration-300">
+
+<!-- ============================================================ -->
+<!-- HEADER                                                        -->
+<!-- ============================================================ -->
+<header class="sticky top-0 z-40 bg-white dark:bg-[#160f2e] border-b border-gray-100 dark:border-white/5 shadow-sm">
+  <div class="max-w-[1600px] mx-auto flex items-center gap-4 px-4 sm:px-6 py-3">
+
+    <!-- Mobile menu button -->
+    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 shrink-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-pink-accent flex items-center justify-center shadow-soft">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+      </div>
+      <span class="text-xl font-bold tracking-tight text-brand-700 dark:text-brand-300">Nova<span class="text-pink-accent">Shop</span></span>
+    </a>
+
+    <!-- Search -->
+    <div class="hidden md:flex flex-1 max-w-xl mx-4 relative">
+      <input id="searchInput" type="text" placeholder="Search for products, brands and more..."
+        class="w-full pl-11 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-white/5 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-400 transition" />
+      <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+    </div>
+
+    <!-- Right icons -->
+    <div class="flex items-center gap-1 sm:gap-3 ml-auto">
+
+      <!-- Wishlist -->
+      <button id="headerWishlistBtn" class="relative p-2 rounded-full hover:bg-brand-50 dark:hover:bg-white/5 transition" title="Wishlist">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+        <span id="wishlistCount" class="absolute -top-1 -right-1 w-4 h-4 text-[10px] flex items-center justify-center bg-pink-accent text-white rounded-full">0</span>
+      </button>
+
+      <!-- Notifications -->
+      <button class="relative p-2 rounded-full hover:bg-brand-50 dark:hover:bg-white/5 transition" title="Notifications">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0" />
+        </svg>
+        <span class="absolute -top-1 -right-1 w-4 h-4 text-[10px] flex items-center justify-center bg-red-500 text-white rounded-full">4</span>
+      </button>
+
+      <!-- Cart (mobile toggler for right panel) -->
+      <button id="cartToggleBtn" class="relative p-2 rounded-full hover:bg-brand-50 dark:hover:bg-white/5 transition xl:hidden" title="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span id="headerCartCount" class="absolute -top-1 -right-1 w-4 h-4 text-[10px] flex items-center justify-center bg-brand-600 text-white rounded-full">4</span>
+      </button>
+
+      <!-- User -->
+      <div class="relative">
+        <button id="userMenuBtn" class="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full hover:bg-brand-50 dark:hover:bg-white/5 transition">
+          <img src="https://i.pravatar.cc/40?img=47" alt="Alina Putri" class="w-8 h-8 rounded-full object-cover border-2 border-brand-200" />
+          <span class="hidden sm:block text-sm font-medium">Alina Putri</span>
+          <svg class="hidden sm:block w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="userMenu" class="hidden absolute right-0 mt-2 w-44 bg-white dark:bg-[#1c1436] rounded-xl shadow-card border border-gray-100 dark:border-white/10 py-2 text-sm z-50">
+          <a href="#" class="block px-4 py-2 hover:bg-brand-50 dark:hover:bg-white/5">My Profile</a>
+          <a href="#" class="block px-4 py-2 hover:bg-brand-50 dark:hover:bg-white/5">My Orders</a>
+          <a href="#" class="block px-4 py-2 hover:bg-brand-50 dark:hover:bg-white/5">Settings</a>
+          <hr class="my-1 border-gray-100 dark:border-white/10" />
+          <a href="#" class="block px-4 py-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10">Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile search -->
+  <div class="md:hidden px-4 pb-3">
+    <div class="relative">
+      <input type="text" placeholder="Search for products, brands and more..."
+        class="w-full pl-10 pr-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-400" />
+      <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- MAIN LAYOUT: SIDEBAR | CONTENT | CART                        -->
+<!-- ============================================================ -->
+<div class="max-w-[1600px] mx-auto flex gap-5 px-4 sm:px-6 py-5 relative">
+
+  <!-- ============================== -->
+  <!-- LEFT SIDEBAR                    -->
+  <!-- ============================== -->
+  <aside id="sidebar" class="hidden lg:flex flex-col w-64 shrink-0 gap-1">
+    <nav class="bg-white dark:bg-[#160f2e] rounded-2xl shadow-card p-3 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-medium shadow-soft">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4a1 1 0 001-1v-4h2v4a1 1 0 001 1h4a1 1 0 001-1V10" /></svg>
+        Home
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" /></svg>
+        Categories
+      </a>
+      <a href="#" class="flex items-center justify-between px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <span class="flex items-center gap-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          Deals
+        </span>
+        <span class="text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded-full">Hot</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 10l-5.714 2.143L13 19l-2.286-6.857L5 10l5.714-2.143L13 1z" /></svg>
+        New Arrivals
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        Best Sellers
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41L11 3.83A2 2 0 009.59 3.24H4a1 1 0 00-1 1v5.59a2 2 0 00.59 1.41l9.58 9.58a2 2 0 002.83 0l5.59-5.59a2 2 0 000-2.82zM7 7h.01" /></svg>
+        Brands
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+        Collections
+      </a>
+      <hr class="my-2 border-gray-100 dark:border-white/10" />
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V7a2 2 0 00-2-2H6a2 2 0 00-2 2v14l4-2 4 2 4-2 4 2z" /></svg>
+        My Orders
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+        Wishlist
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        Coupons
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+        Addresses
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+        Account Settings
+      </a>
+    </nav>
+
+    <!-- Summer sale banner -->
+    <div class="relative mt-3 rounded-2xl overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-pink-accent p-5 text-white shadow-soft">
+      <div class="absolute -right-4 -top-4 text-5xl opacity-30">🛍️</div>
+      <div class="absolute right-6 bottom-2 text-3xl opacity-30">🛍️</div>
+      <p class="text-xs font-medium uppercase tracking-wide text-brand-100 mb-1">Limited Time</p>
+      <h3 class="text-lg font-bold leading-snug mb-3">Summer Sale<br/>Up to 50% Off</h3>
+      <button class="bg-white text-brand-700 text-sm font-semibold px-4 py-2 rounded-full hover:bg-brand-50 transition">Shop Now</button>
+    </div>
+  </aside>
+
+  <!-- Mobile sidebar overlay -->
+  <div id="mobileSidebarOverlay" class="hidden fixed inset-0 bg-black/50 z-40 lg:hidden"></div>
+  <aside id="mobileSidebar" class="hidden fixed top-0 left-0 h-full w-72 bg-white dark:bg-[#160f2e] z-50 p-4 overflow-y-auto lg:hidden transition-transform">
+    <div class="flex items-center justify-between mb-4">
+      <span class="font-bold text-brand-700 dark:text-brand-300">Menu</span>
+      <button id="closeMobileSidebar" class="p-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">✕</button>
+    </div>
+    <nav class="space-y-1 text-sm">
+      <a href="#" class="block px-4 py-2.5 rounded-xl bg-brand-600 text-white font-medium">Home</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">Categories</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">Deals 🔥</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">New Arrivals</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">Best Sellers</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">Brands</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">My Orders</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">Wishlist</a>
+      <a href="#" class="block px-4 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-white/5">Account Settings</a>
+    </nav>
+  </aside>
+
+  <!-- ============================== -->
+  <!-- CENTER CONTENT                  -->
+  <!-- ============================== -->
+  <main class="flex-1 min-w-0 space-y-6">
+
+    <!-- HERO BANNER -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-500 to-pink-accent text-white shadow-soft">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="p-8 md:p-12 md:w-1/2 z-10">
+          <p class="uppercase tracking-widest text-sm text-brand-100 font-medium mb-2">New Collection</p>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4">Find Your Style,<br/>Love Your Look <span>✨</span></h1>
+          <p class="text-brand-50/90 mb-6 max-w-md">Discover the latest trends in fashion, beauty, and lifestyle.</p>
+          <button class="bg-white text-brand-700 font-semibold px-6 py-3 rounded-full hover:bg-brand-50 hover:scale-105 transition shadow-lg">Shop Now</button>
+        </div>
+        <div class="md:w-1/2 h-64 md:h-96 w-full relative">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800&q=80"
+               alt="Model wearing pink sunglasses and lilac hoodie"
+               class="absolute inset-0 w-full h-full object-cover object-top md:rounded-tl-[3rem]" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY ICONS -->
+    <section class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+      <div class="category-item flex flex-col items-center gap-2 bg-white dark:bg-[#160f2e] rounded-2xl py-4 shadow-card hover:shadow-soft hover:-translate-y-1 transition cursor-pointer">
+        <div class="w-11 h-11 rounded-full bg-brand-100 dark:bg-brand-900/40 flex items-center justify-center text-xl">👗</div>
+        <span class="text-xs font-medium">Fashion</span>
+      </div>
+      <div class="category-item flex flex-col items-center gap-2 bg-white dark:bg-[#160f2e] rounded-2xl py-4 shadow-card hover:shadow-soft hover:-translate-y-1 transition cursor-pointer">
+        <div class="w-11 h-11 rounded-full bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-xl">💄</div>
+        <span class="text-xs font-medium">Beauty</span>
+      </div>
+      <div class="category-item flex flex-col items-center gap-2 bg-white dark:bg-[#160f2e] rounded-2xl py-4 shadow-card hover:shadow-soft hover:-translate-y-1 transition cursor-pointer">
+        <div class="w-11 h-11 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-xl">🎧</div>
+        <span class="text-xs font-medium">Electronics</span>
+      </div>
+      <div class="category-item flex flex-col items-center gap-2 bg-white dark:bg-[#160f2e] rounded-2xl py-4 shadow-card hover:shadow-soft hover:-translate-y-1 transition cursor-pointer">
+        <div class="w-11 h-11 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-xl">🏠</div>
+        <span class="text-xs font-medium">Home & Living</span>
+      </div>
+      <div class="category-item flex flex-col items-center gap-2 bg-white dark:bg-[#160f2e] rounded-2xl py-4 shadow-card hover:shadow-soft hover:-translate-y-1 transition cursor-pointer">
+        <div class="w-11 h-11 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-xl">⚽</div>
+        <span class="text-xs font-medium">Sports</span>
+      </div>
+      <div class="category-item flex flex-col items-center gap-2 bg-white dark:bg-[#160f2e] rounded-2xl py-4 shadow-card hover:shadow-soft hover:-translate-y-1 transition cursor-pointer">
+        <div class="w-11 h-11 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-xl">➕</div>
+        <span class="text-xs font-medium">More</span>
+      </div>
+    </section>
+
+    <!-- PROMO BANNERS -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Flash sale -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-pink-500 to-rose-400 text-white p-5 shadow-soft flex flex-col justify-between min-h-[150px]">
+        <div>
+          <p class="text-xs uppercase tracking-wide font-semibold text-pink-50/90">Flash Sale</p>
+          <p class="text-lg font-bold mt-1">Up to 40% Off Bags</p>
+        </div>
+        <div id="flashCountdown" class="flex gap-2 mt-3 font-mono text-sm font-bold">
+          <span class="bg-white/20 rounded-lg px-2 py-1" id="fHours">05</span>:
+          <span class="bg-white/20 rounded-lg px-2 py-1" id="fMinutes">00</span>:
+          <span class="bg-white/20 rounded-lg px-2 py-1" id="fSeconds">00</span>
+        </div>
+        <span class="absolute -right-3 -bottom-3 text-6xl opacity-30">👜</span>
+      </div>
+      <!-- Free shipping -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 text-white p-5 shadow-soft flex flex-col justify-between min-h-[150px]">
+        <div>
+          <p class="text-xs uppercase tracking-wide font-semibold text-emerald-50/90">Free Shipping</p>
+          <p class="text-lg font-bold mt-1">On orders over $50</p>
+        </div>
+        <button class="self-start text-xs font-semibold bg-white/20 hover:bg-white/30 transition px-3 py-1.5 rounded-full mt-3">Learn More</button>
+        <span class="absolute -right-2 -bottom-4 text-6xl opacity-30">📦</span>
+      </div>
+      <!-- New arrivals -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-400 text-white p-5 shadow-soft flex flex-col justify-between min-h-[150px]">
+        <div>
+          <p class="text-xs uppercase tracking-wide font-semibold text-indigo-50/90">New Arrivals</p>
+          <p class="text-lg font-bold mt-1">Fresh Summer Shades</p>
+        </div>
+        <button class="self-start text-xs font-semibold bg-white/20 hover:bg-white/30 transition px-3 py-1.5 rounded-full mt-3">Explore</button>
+        <span class="absolute -right-3 -bottom-3 text-6xl opacity-30">🕶️</span>
+      </div>
+    </section>
+
+    <!-- BEST DEALS FOR YOU -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold">Best Deals For You</h2>
+        <a href="#" class="text-sm text-brand-600 dark:text-brand-300 font-medium hover:underline">See all</a>
+      </div>
+      <div id="dealsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- RECOMMENDED FOR YOU -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold">Recommended for You</h2>
+        <a href="#" class="text-sm text-brand-600 dark:text-brand-300 font-medium hover:underline">See all</a>
+      </div>
+      <div id="recommendedGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-10 space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+        <div class="bg-white dark:bg-[#160f2e] rounded-2xl p-5 shadow-card">
+          <div class="text-2xl mb-2">🔒</div>
+          <p class="text-sm font-semibold">Secure Payment</p>
+        </div>
+        <div class="bg-white dark:bg-[#160f2e] rounded-2xl p-5 shadow-card">
+          <div class="text-2xl mb-2">↩️</div>
+          <p class="text-sm font-semibold">Easy Returns</p>
+        </div>
+        <div class="bg-white dark:bg-[#160f2e] rounded-2xl p-5 shadow-card">
+          <div class="text-2xl mb-2">🎧</div>
+          <p class="text-sm font-semibold">24/7 Support</p>
+        </div>
+        <div class="bg-white dark:bg-[#160f2e] rounded-2xl p-5 shadow-card">
+          <div class="text-2xl mb-2">⭐</div>
+          <p class="text-sm font-semibold">Trusted by Thousands</p>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-pink-accent text-white p-8 text-center shadow-soft">
+        <h3 class="text-2xl font-bold mb-2">Join NovaShop Club</h3>
+        <p class="text-brand-50/90 mb-5 max-w-md mx-auto">Get exclusive deals, early access to new arrivals, and member-only rewards.</p>
+        <form id="joinForm" class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+          <input type="email" required placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-white" />
+          <button type="submit" class="bg-white text-brand-700 font-semibold px-6 py-3 rounded-full hover:bg-brand-50 transition">Join Now</button>
+        </form>
+      </div>
+
+      <p class="text-center text-xs text-gray-400 py-4">© 2026 NovaShop. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- ============================== -->
+  <!-- RIGHT SIDEBAR: CART              -->
+  <!-- ============================== -->
+  <aside id="cartPanel" class="hidden xl:block w-80 shrink-0">
+    <div class="sticky top-20 space-y-4">
+
+      <!-- Cart card -->
+      <div class="bg-white dark:bg-[#160f2e] rounded-2xl shadow-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold">My Cart (<span id="cartItemCount">4</span>)</h3>
+          <svg class="w-5 h-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+        </div>
+
+        <div id="cartItemsList" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+
+        <div id="cartEmptyState" class="hidden text-center text-sm text-gray-400 py-6">Your cart is empty. Start adding products you love! 💜</div>
+
+        <hr class="my-3 border-gray-100 dark:border-white/10" />
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <div class="flex justify-between text-emerald-500"><span>Discount</span><span id="cartDiscount">-$0.00</span></div>
+          <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Shipping</span><span id="cartShipping">$4.99</span></div>
+          <div class="flex justify-between font-bold text-base pt-2 border-t border-gray-100 dark:border-white/10 mt-2">
+            <span>Total</span><span id="cartTotal" class="text-brand-600 dark:text-brand-300">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Payment icons -->
+        <div class="flex items-center gap-2 mt-3">
+          <span class="text-[10px] font-bold px-2 py-1 rounded bg-blue-100 text-blue-700">VISA</span>
+          <span class="text-[10px] font-bold px-2 py-1 rounded bg-orange-100 text-orange-700">Mastercard</span>
+          <span class="text-[10px] font-bold px-2 py-1 rounded bg-indigo-100 text-indigo-700">PayPal</span>
+          <span class="text-[10px] font-bold px-2 py-1 rounded bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-300">+2</span>
+        </div>
+
+        <button id="checkoutBtn" class="mt-4 w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-full transition shadow-soft">
+          Checkout (<span id="checkoutCount">4</span>)
+        </button>
+      </div>
+
+      <!-- You might also like -->
+      <div class="bg-white dark:bg-[#160f2e] rounded-2xl shadow-card p-4">
+        <h3 class="font-bold mb-3 text-sm">You might also like</h3>
+        <div id="alsoLikeList" class="space-y-3"></div>
+      </div>
+
+      <!-- Recently viewed -->
+      <div class="bg-white dark:bg-[#160f2e] rounded-2xl shadow-card p-4">
+        <h3 class="font-bold mb-3 text-sm">Recently Viewed</h3>
+        <div id="recentlyViewedList" class="flex gap-2"></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Mobile floating cart button -->
+<button id="mobileCartFab" class="xl:hidden fixed bottom-20 right-4 z-40 bg-brand-600 text-white rounded-full w-14 h-14 shadow-soft flex items-center justify-center">
+  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+  <span id="mobileCartCount" class="absolute -top-1 -right-1 w-5 h-5 text-[10px] flex items-center justify-center bg-pink-accent text-white rounded-full">4</span>
+</button>
+
+<!-- Mobile cart drawer -->
+<div id="mobileCartOverlay" class="hidden fixed inset-0 bg-black/50 z-40 xl:hidden"></div>
+<div id="mobileCartDrawer" class="hidden fixed bottom-0 left-0 right-0 max-h-[85vh] bg-white dark:bg-[#160f2e] rounded-t-3xl z-50 p-4 overflow-y-auto xl:hidden">
+  <div class="w-12 h-1.5 bg-gray-300 dark:bg-white/20 rounded-full mx-auto mb-4"></div>
+  <div id="mobileCartContent"></div>
+</div>
+
+<!-- Dark mode toggle (bottom left) -->
+<div class="fixed bottom-4 left-4 z-40 flex items-center gap-2 bg-white dark:bg-[#160f2e] shadow-soft rounded-full pl-3 pr-1.5 py-1.5">
+  <span class="text-xs font-medium hidden sm:inline">🌙</span>
+  <label class="relative inline-flex items-center cursor-pointer">
+    <input type="checkbox" id="darkModeToggle" class="sr-only peer">
+    <div class="w-11 h-6 bg-gray-300 dark:bg-brand-700 rounded-full transition-colors"></div>
+    <div class="toggle-dot absolute left-1 top-1 w-4 h-4 bg-white rounded-full shadow"></div>
+  </label>
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT                                                    -->
+<!-- ============================================================ -->
+<script>
+/* =========================================================
+   PRODUCT DATA
+   ========================================================= */
+const dealsProducts = [
+  {
+    id: 'd1', name: 'Air Max 270 React', brand: 'Nike',
+    price: 119.99, originalPrice: 149.99, discount: 20, rating: 4.5, reviews: 328,
+    img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80'
+  },
+  {
+    id: 'd2', name: 'Apple Watch Series 9', brand: 'Apple',
+    price: 379.00, originalPrice: 429.00, discount: 12, rating: 4.8, reviews: 512,
+    img: 'https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=500&q=80'
+  },
+  {
+    id: 'd3', name: 'Chanel Chance Eau Tendre', brand: 'Chanel',
+    price: 98.00, originalPrice: 130.00, discount: 25, rating: 4.7, reviews: 214,
+    img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'
+  },
+  {
+    id: 'd4', name: 'Sony WH-1000XM5', brand: 'Sony',
+    price: 329.99, originalPrice: 399.99, discount: 18, rating: 4.9, reviews: 887,
+    img: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80'
+  }
+];
+
+const recommendedProducts = [
+  {
+    id: 'r1', name: 'Oversized Cotton Shirt', brand: 'NovaBasics',
+    price: 34.99, originalPrice: 44.99, discount: 22, rating: 4.4, reviews: 156,
+    img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80'
+  },
+  {
+    id: 'r2', name: 'Minimalist Shoulder Bag', brand: 'Studio Luxe',
+    price: 59.99, originalPrice: 79.99, discount: 25, rating: 4.6, reviews: 203,
+    img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80'
+  },
+  {
+    id: 'r3', name: 'The Ordinary Niacinamide', brand: 'The Ordinary',
+    price: 12.50, originalPrice: 15.00, discount: 17, rating: 4.5, reviews: 940,
+    img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80'
+  },
+  {
+    id: 'r4', name: 'Fossil Gen 6 Smartwatch', brand: 'Fossil',
+    price: 199.99, originalPrice: 249.99, discount: 20, rating: 4.3, reviews: 118,
+    img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80'
+  }
+];
+
+const allProducts = [...dealsProducts, ...recommendedProducts];
+
+/* Initial cart pre-populated with 4 items, matching the "My Cart (4)" heading */
+let cart = [
+  { id: 'd1', qty: 1 },
+  { id: 'd2', qty: 1 },
+  { id: 'd4', qty: 1 },
+  { id: 'r2', qty: 1 }
+];
+
+let wishlist = new Set();
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+const findProduct = (id) => allProducts.find(p => p.id === id);
+const money = (n) => `$${n.toFixed(2)}`;
+
+function starRating(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  let html = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < full) html += '★';
+    else if (i === full && half) html += '★';
+    else html += '☆';
+  }
+  return html;
+}
+
+function showToast(message) {
+  const container = $('#toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast-in bg-brand-600 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-soft';
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    toast.style.transition = 'all .3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 1800);
+}
+
+/* =========================================================
+   RENDER: PRODUCT CARDS (Deals / Recommended)
+   ========================================================= */
+function productCard(p, showDiscountBadge = true) {
+  const inWishlist = wishlist.has(p.id);
+  return `
+    <div class="group bg-white dark:bg-[#160f2e] rounded-2xl shadow-card hover:shadow-soft transition p-3 flex flex-col">
+      <div class="relative rounded-xl overflow-hidden mb-3 aspect-square bg-gray-50 dark:bg-white/5">
+        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+        ${showDiscountBadge && p.discount ? `<span class="absolute top-2 left-2 bg-pink-accent text-white text-[10px] font-bold px-2 py-1 rounded-full">-${p.discount}%</span>` : ''}
+        <button data-wishlist-id="${p.id}" class="wishlist-heart absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 dark:bg-black/40 flex items-center justify-center hover:scale-110 transition">
+          <svg class="w-4 h-4 ${inWishlist ? 'text-pink-accent fill-pink-accent' : 'text-gray-400'}" fill="${inWishlist ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-[11px] text-gray-400 font-medium">${p.brand}</p>
+      <h4 class="text-sm font-semibold line-clamp-2 mb-1 min-h-[2.5rem]">${p.name}</h4>
+      <div class="flex items-center gap-1 text-amber-400 text-xs mb-1">
+        <span>${starRating(p.rating)}</span>
+        <span class="text-gray-400">(${p.reviews})</span>
+      </div>
+      <div class="flex items-baseline gap-2 mb-2">
+        <span class="font-bold text-brand-700 dark:text-brand-300">${money(p.price)}</span>
+        ${p.originalPrice > p.price ? `<span class="text-xs text-gray-400 line-through">${money(p.originalPrice)}</span>` : ''}
+      </div>
+      <button data-add-id="${p.id}" class="add-to-cart-btn mt-auto w-full bg-brand-50 dark:bg-white/5 hover:bg-brand-600 hover:text-white text-brand-700 dark:text-brand-300 text-xs font-semibold py-2 rounded-full transition">
+        Add to Cart
+      </button>
+    </div>
+  `;
+}
+
+function renderProductGrids() {
+  $('#dealsGrid').innerHTML = dealsProducts.map(p => productCard(p, true)).join('');
+  $('#recommendedGrid').innerHTML = recommendedProducts.map(p => productCard(p, true)).join('');
+  attachProductGridEvents();
+}
+
+function attachProductGridEvents() {
+  $$('.add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', () => addToCart(btn.dataset.addId));
+  });
+  $$('.wishlist-heart').forEach(btn => {
+    btn.addEventListener('click', () => toggleWishlist(btn.dataset.wishlistId, btn));
+  });
+}
+
+/* =========================================================
+   WISHLIST
+   ========================================================= */
+function toggleWishlist(id, btnEl) {
+  const svg = btnEl.querySelector('svg');
+  if (wishlist.has(id)) {
+    wishlist.delete(id);
+    svg.classList.remove('text-pink-accent', 'fill-pink-accent');
+    svg.classList.add('text-gray-400');
+    svg.setAttribute('fill', 'none');
+  } else {
+    wishlist.add(id);
+    svg.classList.remove('text-gray-400');
+    svg.classList.add('text-pink-accent', 'fill-pink-accent');
+    svg.setAttribute('fill', 'currentColor');
+    showToast('Added to wishlist 💜');
+  }
+  svg.classList.add('heart-pop');
+  setTimeout(() => svg.classList.remove('heart-pop'), 350);
+  $('#wishlistCount').textContent = wishlist.size;
+}
+
+/* =========================================================
+   CART LOGIC
+   ========================================================= */
+function addToCart(id) {
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id, qty: 1 });
+  }
+  showToast('Added to cart 🛍️');
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(c => c.id !== id);
+  }
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  renderCart();
+}
+
+function cartRowHTML(item) {
+  const p = findProduct(item.id);
+  if (!p) return '';
+  return `
+    <div class="flex items-center gap-3">
+      <img src="${p.img}" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-semibold truncate">${p.name}</p>
+        <p class="text-xs text-gray-400">${money(p.price)}</p>
+        <div class="flex items-center gap-2 mt-1">
+          <button data-qty-id="${p.id}" data-delta="-1" class="qty-btn w-6 h-6 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-brand-100 dark:hover:bg-brand-700 text-sm font-bold flex items-center justify-center transition">−</button>
+          <span class="text-sm font-medium w-4 text-center">${item.qty}</span>
+          <button data-qty-id="${p.id}" data-delta="1" class="qty-btn w-6 h-6 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-brand-100 dark:hover:bg-brand-700 text-sm font-bold flex items-center justify-center transition">+</button>
+        </div>
+      </div>
+      <button data-remove-id="${p.id}" class="remove-btn text-gray-300 hover:text-red-500 transition p-1">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  `;
+}
+
+function renderCart() {
+  const listEl = $('#cartItemsList');
+  const emptyEl = $('#cartEmptyState');
+
+  if (cart.length === 0) {
+    listEl.innerHTML = '';
+    emptyEl.classList.remove('hidden');
+  } else {
+    emptyEl.classList.add('hidden');
+    listEl.innerHTML = cart.map(cartRowHTML).join('');
+  }
+
+  // totals
+  const subtotal = cart.reduce((sum, c) => {
+    const p = findProduct(c.id);
+    return sum + (p ? p.price * c.qty : 0);
+  }, 0);
+  const discount = cart.reduce((sum, c) => {
+    const p = findProduct(c.id);
+    if (!p || p.originalPrice <= p.price) return sum;
+    return sum + (p.originalPrice - p.price) * c.qty;
+  }, 0);
+  const shipping = cart.length === 0 ? 0 : 4.99;
+  const total = subtotal + shipping;
+  const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+
+  $('#cartSubtotal').textContent = money(subtotal);
+  $('#cartDiscount').textContent = `-${money(discount)}`;
+  $('#cartShipping').textContent = money(shipping);
+  $('#cartTotal').textContent = money(total);
+  $('#cartItemCount').textContent = totalQty;
+  $('#checkoutCount').textContent = totalQty;
+  $('#headerCartCount').textContent = totalQty;
+  $('#mobileCartCount').textContent = totalQty;
+
+  // attach qty/remove events
+  $$('.qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => changeQty(btn.dataset.qtyId, parseInt(btn.dataset.delta)));
+  });
+  $$('.remove-btn').forEach(btn => {
+    btn.addEventListener('click', () => removeFromCart(btn.dataset.removeId));
+  });
+
+  // keep mobile drawer synced if open
+  if (!$('#mobileCartDrawer').classList.contains('hidden')) {
+    renderMobileCartDrawer();
+  }
+}
+
+function renderMobileCartDrawer() {
+  const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+  $('#mobileCartContent').innerHTML = `
+    <h3 class="font-bold mb-3">My Cart (${totalQty})</h3>
+    <div class="space-y-3 max-h-[45vh] overflow-y-auto">${cart.map(cartRowHTML).join('') || '<p class="text-sm text-gray-400 text-center py-6">Your cart is empty.</p>'}</div>
+    <button id="mobileCheckoutBtn" class="mt-4 w-full bg-brand-600 text-white font-semibold py-3 rounded-full">Checkout (${totalQty})</button>
+  `;
+  $$('#mobileCartContent .qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => changeQty(btn.dataset.qtyId, parseInt(btn.dataset.delta)));
+  });
+  $$('#mobileCartContent .remove-btn').forEach(btn => {
+    btn.addEventListener('click', () => removeFromCart(btn.dataset.removeId));
+  });
+  const mCheckout = $('#mobileCheckoutBtn');
+  if (mCheckout) mCheckout.addEventListener('click', doCheckout);
+}
+
+function doCheckout() {
+  if (cart.length === 0) {
+    showToast('Your cart is empty!');
+    return;
+  }
+  showToast('Order placed! Thank you 💜');
+  cart = [];
+  renderCart();
+}
+
+/* =========================================================
+   "YOU MIGHT ALSO LIKE" + "RECENTLY VIEWED" (right sidebar)
+   ========================================================= */
+function renderSideLists() {
+  const suggestions = recommendedProducts.slice(0, 3);
+  $('#alsoLikeList').innerHTML = suggestions.map(p => `
+    <div class="flex items-center gap-3">
+      <img src="${p.img}" class="w-12 h-12 rounded-lg object-cover" alt="${p.name}" />
+      <div class="flex-1 min-w-0">
+        <p class="text-xs font-semibold truncate">${p.name}</p>
+        <p class="text-xs text-brand-600 dark:text-brand-300 font-bold">${money(p.price)}</p>
+      </div>
+      <button data-add-id="${p.id}" class="add-to-cart-btn text-brand-600 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-white/10 rounded-full p-1.5 transition">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+      </button>
+    </div>
+  `).join('');
+
+  const recentlyViewed = dealsProducts.slice(0, 4);
+  $('#recentlyViewedList').innerHTML = recentlyViewed.map(p => `
+    <img src="${p.img}" alt="${p.name}" title="${p.name}" class="w-12 h-12 rounded-lg object-cover hover:scale-110 transition cursor-pointer" />
+  `).join('');
+
+  $$('#alsoLikeList .add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', () => addToCart(btn.dataset.addId));
+  });
+}
+
+/* =========================================================
+   FLASH SALE COUNTDOWN
+   ========================================================= */
+function startFlashCountdown() {
+  let totalSeconds = 5 * 3600; // 5 hours
+  function tick() {
+    if (totalSeconds <= 0) { totalSeconds = 5 * 3600; } // loop for demo purposes
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    $('#fHours').textContent = String(h).padStart(2, '0');
+    $('#fMinutes').textContent = String(m).padStart(2, '0');
+    $('#fSeconds').textContent = String(s).padStart(2, '0');
+    totalSeconds--;
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* =========================================================
+   UI: MENUS, DRAWERS, DARK MODE
+   ========================================================= */
+function setupUIEvents() {
+  // User dropdown
+  const userMenuBtn = $('#userMenuBtn');
+  const userMenu = $('#userMenu');
+  userMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    userMenu.classList.toggle('hidden');
+  });
+  document.addEventListener('click', () => userMenu.classList.add('hidden'));
+
+  // Header wishlist icon scrolls to top deals (simple UX touch)
+  $('#headerWishlistBtn').addEventListener('click', () => {
+    showToast(`You have ${wishlist.size} item(s) in your wishlist`);
+  });
+
+  // Mobile sidebar
+  const mobileSidebar = $('#mobileSidebar');
+  const mobileSidebarOverlay = $('#mobileSidebarOverlay');
+  $('#mobileMenuBtn').addEventListener('click', () => {
+    mobileSidebar.classList.remove('hidden');
+    mobileSidebarOverlay.classList.remove('hidden');
+  });
+  function closeMobileSidebar() {
+    mobileSidebar.classList.add('hidden');
+    mobileSidebarOverlay.classList.add('hidden');
+  }
+  $('#closeMobileSidebar').addEventListener('click', closeMobileSidebar);
+  mobileSidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+  // Mobile cart drawer
+  const mobileCartDrawer = $('#mobileCartDrawer');
+  const mobileCartOverlay = $('#mobileCartOverlay');
+  function openMobileCart() {
+    renderMobileCartDrawer();
+    mobileCartDrawer.classList.remove('hidden');
+    mobileCartOverlay.classList.remove('hidden');
+  }
+  function closeMobileCart() {
+    mobileCartDrawer.classList.add('hidden');
+    mobileCartOverlay.classList.add('hidden');
+  }
+  $('#cartToggleBtn').addEventListener('click', openMobileCart);
+  $('#mobileCartFab').addEventListener('click', openMobileCart);
+  mobileCartOverlay.addEventListener('click', closeMobileCart);
+
+  // Checkout buttons
+  $('#checkoutBtn').addEventListener('click', doCheckout);
+
+  // Dark mode toggle
+  const darkToggle = $('#darkModeToggle');
+  const applyDarkMode = (isDark) => {
+    document.documentElement.classList.toggle('dark', isDark);
+  };
+  // Respect system preference initially
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  darkToggle.checked = prefersDark;
+  applyDarkMode(prefersDark);
+  darkToggle.addEventListener('change', () => applyDarkMode(darkToggle.checked));
+
+  // Join club form
+  $('#joinForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    showToast('Welcome to NovaShop Club! 🎉');
+    e.target.reset();
+  });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  renderProductGrids();
+  renderCart();
+  renderSideLists();
+  startFlashCountdown();
+  setupUIEvents();
+});
+</script>
+</body>
+</html>
