@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumora - Modern E-Commerce Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-wrapper">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <!-- Logo Section -->
+                <div class="header-left">
+                    <div class="logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Lumora</span>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="header-center">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search for products, brands and more...">
+                    </div>
+                </div>
+
+                <!-- Right Icons -->
+                <div class="header-right">
+                    <button class="icon-btn wishlist-btn" title="Wishlist">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="icon-btn notification-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="User">
+                        <span>Alina Putri</span>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar left-sidebar">
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-list"></i> Categories
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-fire"></i> Deals
+                        <span class="badge-hot">Hot</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-star"></i> New Arrivals
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-award"></i> Best Sellers
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-layer-group"></i> Brands
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-th"></i> Collections
+                    </a>
+                </nav>
+
+                <div class="nav-divider"></div>
+
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-box"></i> My Orders
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-heart"></i> Wishlist
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-ticket"></i> Coupons
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-map-marker-alt"></i> Addresses
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-cog"></i> Account Settings
+                    </a>
+                </nav>
+
+                <!-- Summer Sale Banner -->
+                <div class="promo-banner">
+                    <div class="promo-content">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h4>Summer Sale</h4>
+                        <p>Up to 50% Off</p>
+                        <button class="btn-white-small">Shop Now</button>
+                    </div>
+                </div>
+
+                <!-- Help Section -->
+                <div class="help-section">
+                    <p><i class="fas fa-headset"></i> Need Help?</p>
+                    <p class="help-text">24/7 Support Center</p>
+                    <button class="btn-light-mode">
+                        <i class="fas fa-moon"></i> Light Mode
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <!-- HERO BANNER -->
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <span class="badge-new">New Collection</span>
+                        <h1 class="hero-title">Find Your Style, Love Your Look ✨</h1>
+                        <p class="hero-subtitle">Discover the latest trends in fashion, beauty, and lifestyle.</p>
+                        <button class="btn-white-large">Shop Now →</button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=600&fit=crop" alt="Fashion Model">
+                    </div>
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </section>
+
+                <!-- CATEGORIES -->
+                <section class="categories-section">
+                    <div class="category-item">
+                        <div class="category-icon fashion"></div>
+                        <p>Fashion</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon beauty"></div>
+                        <p>Beauty</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon electronics"></div>
+                        <p>Electronics</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon home"></div>
+                        <p>Home & Living</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon sports"></div>
+                        <p>Sports</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon more"></div>
+                        <p>More</p>
+                    </div>
+                </section>
+
+                <!-- PROMO BANNERS -->
+                <section class="promo-banners">
+                    <div class="promo-card flash-sale">
+                        <div class="promo-info">
+                            <h3>Flash Sale</h3>
+                            <div class="timer" data-target="02:45:18">02:45:18</div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200&h=150&fit=crop" alt="Handbag">
+                    </div>
+
+                    <div class="promo-card free-shipping">
+                        <div class="promo-info">
+                            <h3>Free Shipping</h3>
+                            <p>On orders over $50</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1596158322944-80b7c210b6c4?w=200&h=150&fit=crop" alt="Package">
+                    </div>
+
+                    <div class="promo-card new-arrivals">
+                        <div class="promo-info">
+                            <h3>New Arrivals</h3>
+                            <p>Explore Now</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=200&h=150&fit=crop" alt="Sunglasses">
+                    </div>
+                </section>
+
+                <!-- BEST DEALS FOR YOU -->
+                <section class="products-section">
+                    <h2 class="section-title">Best Deals for You</h2>
+                    <div class="products-grid">
+                        <!-- Product 1 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=250&h=250&fit=crop" alt="Air Max 270 React">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="discount-badge">-25%</span>
+                            </div>
+                            <p class="product-brand">Nike</p>
+                            <h3 class="product-name">Air Max 270 React</h3>
+                            <div class="product-price">
+                                <span class="original-price">$180.00</span>
+                                <span class="current-price">$135.00</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="review-count">(248)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=250&h=250&fit=crop" alt="Apple Watch Series 9">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="discount-badge">-20%</span>
+                            </div>
+                            <p class="product-brand">Apple</p>
+                            <h3 class="product-name">Apple Watch Series 9</h3>
+                            <div class="product-price">
+                                <span class="original-price">$399.00</span>
+                                <span class="current-price">$319.00</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-count">(412)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1585386959984-a0ae3dba6fbe?w=250&h=250&fit=crop" alt="Chanel Chance Eau Tendre">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="discount-badge">-30%</span>
+                            </div>
+                            <p class="product-brand">Chanel</p>
+                            <h3 class="product-name">Chanel Chance Eau Tendre EDP</h3>
+                            <div class="product-price">
+                                <span class="original-price">$156.00</span>
+                                <span class="current-price">$109.20</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="review-count">(156)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=250&h=250&fit=crop" alt="Sony WH-1000XM5">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="discount-badge">-10%</span>
+                            </div>
+                            <p class="product-brand">Sony</p>
+                            <h3 class="product-name">Sony WH-1000XM5 Headphones</h3>
+                            <div class="product-price">
+                                <span class="original-price">$399.00</span>
+                                <span class="current-price">$359.10</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-count">(523)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RECOMMENDED FOR YOU -->
+                <section class="products-section">
+                    <h2 class="section-title">Recommended for You</h2>
+                    <div class="products-grid">
+                        <!-- Product 1 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=250&h=250&fit=crop" alt="Oversized Cotton Shirt">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <p class="product-brand">Zara</p>
+                            <h3 class="product-name">Oversized Cotton Shirt</h3>
+                            <div class="product-price">
+                                <span class="current-price">$49.99</span>
+                            </div>
+                            <div class="color-options">
+                                <span class="color-dot" style="background: #000;"></span>
+                                <span class="color-dot" style="background: #FFF; border: 1px solid #ddd;"></span>
+                                <span class="color-dot" style="background: #87CEEB;"></span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="review-count">(189)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=250&h=250&fit=crop" alt="Minimalist Shoulder Bag">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <p class="product-brand">Coach</p>
+                            <h3 class="product-name">Minimalist Shoulder Bag</h3>
+                            <div class="product-price">
+                                <span class="current-price">$89.99</span>
+                            </div>
+                            <div class="color-options">
+                                <span class="color-dot" style="background: #8B4513;"></span>
+                                <span class="color-dot" style="background: #000;"></span>
+                                <span class="color-dot" style="background: #FFB6C1;"></span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-count">(267)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1596158322944-80b7c210b6c4?w=250&h=250&fit=crop" alt="The Ordinary Niacinamide">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <p class="product-brand">The Ordinary</p>
+                            <h3 class="product-name">The Ordinary Niacinamide Serum</h3>
+                            <div class="product-price">
+                                <span class="current-price">$6.70</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-count">(1204)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=250&h=250&fit=crop" alt="Fossil Gen 6 Smartwatch">
+                                <button class="wishlist-icon">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <p class="product-brand">Fossil</p>
+                            <h3 class="product-name">Fossil Gen 6 Smartwatch</h3>
+                            <div class="product-price">
+                                <span class="current-price">$299.00</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="review-count">(345)</span>
+                            </div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FOOTER FEATURES -->
+                <section class="footer-features">
+                    <div class="feature-item">
+                        <i class="fas fa-lock"></i>
+                        <h4>Secure Payment</h4>
+                        <p>Safe & encrypted</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-undo"></i>
+                        <h4>Easy Returns</h4>
+                        <p>30-day returns</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Dedicated team</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Trusted by Thousands</h4>
+                        <p>100K+ customers</p>
+                    </div>
+                </section>
+            </main>
+
+            <!-- RIGHT SIDEBAR - SHOPPING CART -->
+            <aside class="sidebar right-sidebar cart-sidebar">
+                <div class="cart-header">
+                    <h3>My Cart <span class="cart-count">(4)</span></h3>
+                    <button class="close-cart">×</button>
+                </div>
+
+                <div class="cart-items-list">
+                    <!-- Cart Item 1 -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=80&h=80&fit=crop" alt="Air Max">
+                        <div class="cart-item-details">
+                            <h4>Air Max 270 React</h4>
+                            <p class="cart-item-variant">Size: 10 | Black</p>
+                            <p class="cart-item-price">$135.00</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn">-</button>
+                            <span class="qty">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <button class="remove-item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart Item 2 -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=80&h=80&fit=crop" alt="Apple Watch">
+                        <div class="cart-item-details">
+                            <h4>Apple Watch Series 9</h4>
+                            <p class="cart-item-variant">41mm | Gold</p>
+                            <p class="cart-item-price">$319.00</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn">-</button>
+                            <span class="qty">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <button class="remove-item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart Item 3 -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a0ae3dba6fbe?w=80&h=80&fit=crop" alt="Perfume">
+                        <div class="cart-item-details">
+                            <h4>Chanel Chance Eau Tendre</h4>
+                            <p class="cart-item-variant">100ml</p>
+                            <p class="cart-item-price">$109.20</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn">-</button>
+                            <span class="qty">2</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <button class="remove-item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart Item 4 -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&h=80&fit=crop" alt="Headphones">
+                        <div class="cart-item-details">
+                            <h4>Sony WH-1000XM5</h4>
+                            <p class="cart-item-variant">Black</p>
+                            <p class="cart-item-price">$359.10</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn">-</button>
+                            <span class="qty">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <button class="remove-item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Promo Code -->
+                <div class="promo-input-section">
+                    <input type="text" placeholder="Promo Code" class="promo-input" value="">
+                    <button class="btn-apply-promo">Apply</button>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span class="subtotal">$922.30</span>
+                    </div>
+                    <div class="summary-row discount-row">
+                        <span>Discount</span>
+                        <span class="discount-amount">-$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span class="shipping-cost" style="color: #10b981;">Free</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span class="total">$922.30</span>
+                    </div>
+                </div>
+
+                <!-- Checkout Button -->
+                <button class="btn-checkout">Checkout (4)</button>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <img src="https://raw.githubusercontent.com/muhammadadeelshabbir/payment-icons/master/svg/visa.svg" alt="Visa" width="35">
+                    <img src="https://raw.githubusercontent.com/muhammadadeelshabbir/payment-icons/master/svg/mastercard.svg" alt="Mastercard" width="35">
+                    <img src="https://raw.githubusercontent.com/muhammadadeelshabbir/payment-icons/master/svg/apple-pay.svg" alt="Apple Pay" width="35">
+                    <img src="https://raw.githubusercontent.com/muhammadadeelshabbir/payment-icons/master/svg/google-pay.svg" alt="Google Pay" width="35">
+                </div>
+
+                <!-- You Might Also Like -->
+                <div class="might-like-section">
+                    <h4>You might also like</h4>
+                    <div class="might-like-items">
+                        <div class="might-like-item">
+                            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=80&h=80&fit=crop" alt="Product">
+                            <button class="btn-quick-add">+</button>
+                        </div>
+                        <div class="might-like-item">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=80&h=80&fit=crop" alt="Product">
+                            <button class="btn-quick-add">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed -->
+                <div class="recently-viewed-section">
+                    <h4>Recently Viewed</h4>
+                    <div class="recently-viewed">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=60&h=60&fit=crop" alt="Viewed">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=60&h=60&fit=crop" alt="Viewed">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a0ae3dba6fbe?w=60&h=60&fit=crop" alt="Viewed">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=60&h=60&fit=crop" alt="Viewed">
+                    </div>
+                </div>
+
+                <!-- Join Club Banner -->
+                <div class="club-banner">
+                    <i class="fas fa-crown"></i>
+                    <h4>Join Lumora Club</h4>
+                    <p>Exclusive deals & rewards</p>
+                    <button class="btn-join-club">Join Now</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
